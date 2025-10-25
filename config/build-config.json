@@ -1,0 +1,18 @@
+{
+  "configVersion": "odpt-demo-1",
+  "dataImportReport": true,
+
+  "transitFeeds": [
+    {
+      "type": "GTFS",
+      "feedId": "odpt-gtfs",
+      "source": "file:gtfs.zip"
+    }
+  ],
+
+  "osm": [
+    {
+      "source": "file:osm.pbf"
+    }
+  ]
+}

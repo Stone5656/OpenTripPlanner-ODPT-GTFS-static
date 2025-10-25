@@ -1,0 +1,12 @@
+{
+  "configVersion": "odpt-demo-1",
+  "transitServiceStart": "04:00",
+  "transitServiceEnd": "24:00",
+
+  "routingDefaults": {
+    "walkSpeed": 1.2,
+    "stairsTimeFactor": 2.0,
+    "waitReluctance": 0.9,
+    "transferPenalty": 300
+  }
+}

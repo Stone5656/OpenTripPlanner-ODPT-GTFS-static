@@ -1,0 +1,39 @@
+services:
+  fetch-gtfs-osm:
+    image: curlimages/curl:8.11.0
+    command: ["/bin/sh", "-c", "/scripts/fetch.sh"]
+    env_file:
+      - .env
+    volumes:
+      - ./data:/var/opentripplanner
+      - ./scripts:/scripts
+    restart: "no"
+
+  otp-build:
+    image: opentripplanner/opentripplanner:2.8.1
+    container_name: otp-build
+    depends_on:
+      - fetch-gtfs-osm
+    environment:
+      - JAVA_OPTS=-Xmx8G
+    volumes:
+      - ./data:/var/opentripplanner
+      - ./config:/var/opentripplanner/config
+    # base dir を明示（/var/opentripplanner）してビルド＆保存
+    command: --build --save
+    restart: "no"
+
+  otp-serve:
+    image: opentripplanner/opentripplanner:2.8.1
+    container_name: otp-serve
+    depends_on:
+      - otp-build
+    environment:
+      - JAVA_OPTS=-Xmx8G
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./data:/var/opentripplanner
+    # 保存済みグラフを読み込み、サーバ起動
+    command: --load
+    restart: unless-stopped
